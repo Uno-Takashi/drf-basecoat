@@ -1,0 +1,78 @@
+{
+  "stylesheet": "basecoat-css/dist/basecoat-vega.cdn.css",
+  "root": {
+    "light": "",
+    "dark": "class=\"dark\""
+  },
+  "samples": {
+    "primary button": {
+      "html": "<button class=\"btn\" data-sample>POST</button>",
+      "state": "list",
+      "ours": ".form-actions .btn-primary"
+    },
+    "outline button": {
+      "html": "<button class=\"btn\" data-variant=\"outline\" data-sample>Search</button>",
+      "state": "list-filters",
+      "ours": "#filtersModal .input-group .btn"
+    },
+    "destructive button": {
+      "html": "<button class=\"btn\" data-variant=\"destructive\" data-sample>Delete</button>",
+      "state": "detail",
+      "ours": ".btn-danger",
+      "different": {
+        "light": [
+          "color",
+          "backgroundColor"
+        ]
+      }
+    },
+    "input": {
+      "html": "<input class=\"input\" type=\"text\" data-sample>",
+      "state": "list",
+      "ours": "input[name=title]"
+    },
+    "invalid input": {
+      "html": "<input class=\"input\" type=\"text\" aria-invalid=\"true\" data-sample>",
+      "state": "fields-error",
+      "ours": "input[name=password]",
+      "different": {
+        "light": [
+          "borderTopColor"
+        ]
+      }
+    },
+    "select": {
+      "html": "<select class=\"select\" data-sample><option>A</option></select>",
+      "state": "list",
+      "ours": "select[name=binding]"
+    },
+    "textarea": {
+      "html": "<textarea class=\"textarea\" data-sample></textarea>",
+      "state": "list",
+      "ours": "textarea[name=summary]"
+    },
+    "checkbox": {
+      "html": "<input class=\"input\" type=\"checkbox\" checked data-sample>",
+      "state": "detail",
+      "ours": "input[name=in_stock]",
+      "different": {
+        "light": [
+          "fontSize"
+        ],
+        "dark": [
+          "fontSize"
+        ]
+      }
+    },
+    "label": {
+      "html": "<label class=\"label\" data-sample>Title</label>",
+      "state": "list",
+      "ours": "label"
+    },
+    "table": {
+      "html": "<table class=\"table\"><tbody><tr><td data-sample>1</td></tr></tbody></table>",
+      "state": "admin-list",
+      "ours": "td"
+    }
+  }
+}
