@@ -1,0 +1,11 @@
+{% extends "rest_framework/login_base.html" %}
+{# The template of REST framework with the same name: Django skips this one when it looks for it. #}
+{% load drf_basecoat %}
+{% block branding %}
+    {% theme as theme %}
+    {% if theme.site_name or theme.logo %}
+        <h3>{% include "drf_basecoat/name.html" %}</h3>
+    {% else %}
+        {{ block.super }}
+    {% endif %}
+{% endblock %}

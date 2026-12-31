@@ -1,0 +1,16 @@
+{% extends "rest_framework/admin.html" %}
+{# The template of REST framework with the same name: Django skips this one when it looks for it. #}
+{% load drf_basecoat %}
+{% block style %}
+    {% include "drf_basecoat/head.html" %}
+    {% block bootstrap_theme %}{% endblock %}
+    {% if code_style %}<style>{{ code_style }}</style>{% endif %}
+{% endblock %}
+{% block branding %}
+    {% theme as theme %}
+    {% if theme.site_name or theme.logo %}
+        <a class="navbar-brand" href="{{ theme.home_url }}">{% include "drf_basecoat/name.html" %}</a>
+    {% else %}
+        {{ block.super }}
+    {% endif %}
+{% endblock %}
