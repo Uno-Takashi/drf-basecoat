@@ -1,0 +1,62 @@
+# drf-basecoat
+
+[![CI](https://github.com/Uno-Takashi/drf-basecoat/actions/workflows/ci.yml/badge.svg)](https://github.com/Uno-Takashi/drf-basecoat/actions/workflows/ci.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Funo-takashi.github.io%2Fdrf-basecoat%2Fcoverage%2Fbadge.json)](https://uno-takashi.github.io/drf-basecoat/coverage/)
+[![PyPI](https://img.shields.io/pypi/v/drf-basecoat)](https://pypi.org/project/drf-basecoat/)
+
+The [browsable API](https://www.django-rest-framework.org/topics/browsable-api/) of Django REST framework in the design
+of [Basecoat](https://basecoatui.com): lists, details, forms, filters, pages, the sign-in page and the pages of `AdminRenderer`.
+
+![A detail page, and a list in dark mode](docs/images/overview.png)
+
+- **One line to install.** The theme only replaces stylesheets. The HTML and the scripts are those of REST framework,
+  and your own `rest_framework/api.html` keeps working.
+- **Light and dark**, following the system of the visitor or fixed. The code in the answers has colours for both.
+- **For phones, too**: buttons, forms, boxes and tables fit into a narrow window.
+- **Tested** in Chromium, Firefox and WebKit: the contrast on all pages, the menus, tabs and boxes, and the look of the
+  parts against Basecoat itself.
+
+[Look at all pages in the preview](https://uno-takashi.github.io/drf-basecoat/).
+
+## Installation
+
+Python 3.10 or later, Django 5.2 or later, Django REST framework 3.18 or later.
+
+```bash
+pip install drf-basecoat
+```
+
+Put the theme **before** `rest_framework`:
+
+```python
+INSTALLED_APPS = [
+    "drf_basecoat",
+    # ...
+    "rest_framework",
+]
+```
+
+That is all. A few things are options:
+
+```python
+DRF_BASECOAT = {
+    "SITE_NAME": "Bookshop",
+    "STYLE": "nova",
+}
+```
+
+![A page in the eight styles](docs/images/styles.png)
+
+## Documentation
+
+- [Installation](docs/installation.md): requirements, own templates
+- [Options](docs/options.md): name, logo, colours
+- [How it works](docs/how-it-works.md): how the stylesheets are made
+- [Limits](docs/limits.md): what the theme does not do
+- [Development](docs/development.md): tests, architecture, releases
+- [Changelog](CHANGELOG.md)
+
+## Licence
+
+MIT. Basecoat, parts of Tailwind CSS are included; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+This project is not connected with Basecoat or Django REST framework.
