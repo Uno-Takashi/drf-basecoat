@@ -1,14 +1,10 @@
-// Moves the rules of a component library to the class names that Django REST framework writes.
-//
-// REST framework has the markup of Bootstrap. `.btn[data-variant="outline"]:hover` of a library becomes
-// `.btn-outline-secondary:hover`: the declarations stay as they are, only selectors are rewritten with the map in
-// kit.mjs. A selector that asks for something the map does not name is dropped, and with it a rule without selectors.
+// Moves the rules of a component library to the class names of Django REST framework, with the map in kit.mjs:
+// `.btn[data-variant="outline"]:hover` becomes `.btn-outline-secondary:hover`.
 import { Features, transform } from 'lightningcss';
 import postcss from 'postcss';
 import parser from 'postcss-selector-parser';
 import { NAMES } from './names.mjs';
 
-// The scheme is in <meta name="color-scheme">, because a template cannot reach <html>.
 const scheme = (content) => `:where(:has(> head > meta[name="color-scheme"][content="${content}"]))`;
 const DARK = `:root${scheme('dark')}`;
 const SYSTEM = `:root${scheme('light dark')}`;
@@ -202,12 +198,11 @@ function dropUnread(sheet) {
   });
 }
 
-// The library's elements, the frame, its components and the theme in layers of this order. So a stylesheet of the project wins without effort.
+// The library's elements, the frame, its components and the theme in layers of this order
 export function assemble({ base, frame, library, theme, fonts = '' }) {
   const sheet = postcss.parse(
     `@layer base, frame, kit, theme;\n${fonts}\n@layer base {\n${base}\n}\n@layer frame {\n${own(frame)}\n}\n@layer kit {\n${library}\n}\n@layer theme {\n${own(theme)}\n}`,
   );
-  // These do not belong to a layer.
   sheet.walkAtRules('property', (node) => {
     if (node.parent !== sheet) sheet.append(node);
   });

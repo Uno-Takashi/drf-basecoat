@@ -13,18 +13,15 @@ def setup(**options: str) -> None:
     """Starts Django with an empty database in memory, and the options of the theme."""
     sys.path.insert(0, str(ROOT / "example"))
     os.environ["DJANGO_SETTINGS_MODULE"] = "settings"
-    # Playwright keeps an event loop in this thread, which Django takes for asynchronous code.
     os.environ["DJANGO_ALLOW_ASYNC_UNSAFE"] = "true"
     import django
     from django.conf import settings
 
-    # In memory, for all connections of this process: Playwright has a context of its own.
     settings.DATABASES["default"]["NAME"] = "file:pages?mode=memory&cache=shared"
     settings.DRF_BASECOAT = {**settings.DRF_BASECOAT, **options}
     django.setup()
     from django.test.utils import setup_test_environment
 
-    # Mail stays in memory.
     setup_test_environment(debug=False)
     from demo.data import fill
     from django.core.management import call_command

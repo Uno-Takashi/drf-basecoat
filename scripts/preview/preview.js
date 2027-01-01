@@ -22,7 +22,6 @@
       try {
         localStorage.setItem(`drf-basecoat-${name}`, value);
       } catch {
-        // The choice lasts for this page.
       }
     },
   };

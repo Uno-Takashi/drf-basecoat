@@ -15,7 +15,6 @@ def plain(settings):
 
     def switch() -> None:
         settings.INSTALLED_APPS = [name for name in settings.INSTALLED_APPS if name != "drf_basecoat"]
-        # Otherwise templates stay in the cache.
         for engine in engines.all():
             for loader in engine.engine.template_loaders:
                 loader.reset()
@@ -42,5 +41,4 @@ def test_the_page_stays_as_it_is(name, content, plain, settings):
     assert "/drf_basecoat/css/" in themed
     assert "/drf_basecoat/css/" not in original
     assert body(themed) == body(original)
-    # Nothing is left of Bootstrap, whose script stays.
     assert "bootstrap" not in themed.partition("</head>")[0]

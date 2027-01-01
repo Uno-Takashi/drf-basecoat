@@ -4,7 +4,6 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-# Named volumes (and their parents) may be created owned by root.
 for dir in "$HOME/.cache" "$HOME/.cache/uv" .venv frontend/node_modules; do
   if [[ -d "$dir" && ! -w "$dir" ]]; then
     sudo chown -R "$(id -u):$(id -g)" "$dir"
@@ -17,7 +16,6 @@ if gh auth status >/dev/null 2>&1; then
   gh auth setup-git || true
 fi
 
-# The mirrors of Ubuntu fail now and then.
 echo 'Acquire::Retries "10";' | sudo tee /etc/apt/apt.conf.d/80-retries >/dev/null
 
 echo "==> fonts (screenshots)"
@@ -52,7 +50,6 @@ npm --prefix frontend ci --no-fund --no-audit
 echo "==> Browsers for the end-to-end tests"
 uv run playwright install --with-deps --only-shell chromium firefox webkit
 
-# The hooks of Claude Code run commands through rtk. Without it they get a pass-through.
 if ! command -v rtk >/dev/null 2>&1; then
   echo "==> rtk not found: installing a pass-through shim"
   sudo tee /usr/local/bin/rtk >/dev/null <<'SHIM'
