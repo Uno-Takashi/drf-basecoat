@@ -20,7 +20,7 @@ of [Basecoat](https://basecoatui.com): lists, details, forms, filters, pages, th
 
 ## Installation
 
-Python 3.10 or later, Django 5.2 or later, Django REST framework 3.18 or later.
+Python 3.10 or later, Django 5.2 or later, Django REST framework 3.15 or later.
 
 ```bash
 pip install drf-basecoat

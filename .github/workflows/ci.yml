@@ -42,7 +42,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      # Dependabot does not see this version.
       GITLEAKS: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -97,6 +96,7 @@ jobs:
       matrix:
         include:
           - { name: Lowest versions, session: lowest }
+          - { name: Older releases of djangorestframework, session: releases }
           - { name: PyPy, session: "tests(django=5.2, python=pypy3.11)" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -157,17 +157,17 @@ jobs:
           retention-days: 7
 
   browser:
-    name: Browser, ${{ matrix.browser }}, Django ${{ matrix.django }}
+    name: Browser, ${{ matrix.browser }}, ${{ matrix.versions }} versions
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         browser: [chromium, firefox, webkit]
-        django: ["6.1"]
+        versions: [newest]
         include:
           - browser: chromium
-            django: "5.2"
+            versions: oldest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -181,13 +181,12 @@ jobs:
           node-version: lts/*
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      # To compare the pages with the library
       - run: npm --prefix frontend ci --ignore-scripts
       - env:
           UV_PYTHON_PREFERENCE: only-managed
-          DJANGO: ${{ matrix.django }}
+          VERSIONS: ${{ matrix.versions }}
           BROWSER: ${{ matrix.browser }}
-        run: uv run nox -s "e2e(django='$DJANGO', browser='$BROWSER')"
+        run: uv run nox -s "e2e(versions='$VERSIONS', browser='$BROWSER')"
 
   publish:
     name: Publish the preview and the coverage
@@ -212,7 +211,6 @@ jobs:
           path: site/coverage
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
         with:
-          # The artifact of an earlier attempt is still there.
           name: github-pages-${{ github.run_attempt }}
           path: site
       - id: deployment

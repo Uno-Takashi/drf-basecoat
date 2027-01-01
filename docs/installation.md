@@ -4,7 +4,7 @@
 |---|---|
 | Python | 3.10 to 3.15, PyPy 3.11 |
 | Django | 5.2, 6.0, 6.1 |
-| Django REST framework | 3.18 or later |
+| Django REST framework | 3.15 or later, tested with 3.15, 3.16, 3.17 and the newest |
 
 1. `pip install drf-basecoat`
 2. Put `"drf_basecoat"` before `"rest_framework"` in `INSTALLED_APPS`. Django takes a template from the first app that has
