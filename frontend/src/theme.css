@@ -20,3 +20,6 @@
 .btn-danger:hover {
     color: color-mix(in oklab, var(--destructive) 80%, var(--foreground));
 }
+:is(.-input, .-textarea)::placeholder {
+    color: color-mix(in oklab, var(--muted-foreground) 85%, var(--foreground));
+}
