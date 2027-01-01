@@ -36,3 +36,4 @@
 
 - [x] T013 README, docs/ and pictures
 - [x] T014 Package check, preview and release workflow
+- [x] T015 Older releases of REST framework in noxfile.py and CI

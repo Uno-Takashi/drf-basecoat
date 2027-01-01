@@ -51,6 +51,12 @@ A developer installs the next version of REST framework, whose pages have the cl
 
 1. **Given** the main branch of REST framework, **When** the pages are opened, **Then** they have the same look.
 
+### Edge Cases
+
+- A description, a renderer or a project brings elements that REST framework does not write.
+- A list has more columns than the window has room for.
+- Forms of django-filter have no class names.
+
 ## Requirements
 
 - **FR-001**: The HTML and the scripts are those of REST framework.
@@ -65,6 +71,8 @@ A developer installs the next version of REST framework, whose pages have the cl
 - **SC-003**: Text has a contrast of 4.5 on every page, light or dark, wide or narrow.
 - **SC-004**: Buttons, fields and tables have the computed styles of Basecoat.
 - **SC-005**: The wheel works in an empty project with hashed static files, without Node.js.
+- **SC-006**: The tests pass on every supported Python and Django, and on REST framework from 3.15 to the newest
+  release.
 
 ## Out of Scope
 
