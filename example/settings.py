@@ -43,7 +43,6 @@ DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": BASE_DIR / "db.sqlite3",
-        # A file, because the threads of a test server cannot share a database in memory.
         "TEST": {"NAME": Path(gettempdir()) / f"drf_basecoat-{os.getpid()}.sqlite3"},
     }
 }

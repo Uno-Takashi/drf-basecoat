@@ -1,5 +1,5 @@
-// The two markups of REST framework: the class names of Bootstrap 3, up to version 3.18, and those of Bootstrap 5, that
-// its main branch has. In frame.css, theme.css and kit.mjs a class that begins with a hyphen is one of these names.
+// Short names for the class names of Bootstrap 5 and Bootstrap 3 in the two markups of REST framework. frame.css,
+// theme.css and kit.mjs use them as classes that begin with a hyphen.
 export const NAMES = {
   '-start': ['.float-start', '.pull-left'],
   '-end': ['.float-end', '.pull-right'],
@@ -7,7 +7,6 @@ export const NAMES = {
   '-shown': ['.show', '.in'],
   '-close': ['.btn-close', '.close'],
   '-button': ['.btn-outline-secondary', '.btn-secondary', '.btn-default'],
-  // REST framework 3.18 writes aria-expanded="true" on a closed menu.
   '-toggle-open': ['.dropdown-toggle.show', '.open > [data-toggle="dropdown"]'],
   '-menu-open': ['.dropdown-menu.show', '.open > .dropdown-menu'],
   '-menu-item': ['.dropdown-menu > li > a', '.dropdown-item'],
@@ -22,7 +21,6 @@ export const NAMES = {
   '-side-label': ['label.col-form-label', 'label.control-label'],
   '-heading': ['legend.col-form-label', 'legend.control-label'],
   '-label': ['.form-group > label', '.form-label'],
-  // The form of django-filter has no classes.
   '-input': [
     '.form-control:not(select, textarea, .btn)',
     '.form-group input[type="file"]',

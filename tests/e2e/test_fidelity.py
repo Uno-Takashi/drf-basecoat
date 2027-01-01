@@ -22,9 +22,9 @@ def test_a_part(name, scheme, show, new_page):
     options = {"color_scheme": scheme, "reduced_motion": "reduce"}
     ours, theirs = new_page(**options), new_page(**options)
     show(ours, sample["state"])
-    root = SAMPLES["root"][scheme]
+    root, body = SAMPLES["root"][scheme], SAMPLES.get("body", {}).get(scheme, "")
     head = f"<style>{stylesheet.read_text('utf-8')}</style>"
-    theirs.set_content(f"<!DOCTYPE html><html {root}><head>{head}</head><body>{sample['html']}</body></html>")
+    theirs.set_content(f"<!DOCTYPE html><html {root}><head>{head}</head><body {body}>{sample['html']}</body></html>")
 
     expected = theirs.locator("[data-sample]").evaluate(LOOK)
     found = ours.locator(sample["ours"]).first.evaluate(LOOK)

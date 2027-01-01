@@ -1,4 +1,4 @@
-"""System checks, so that a mistake in the settings is found by `manage.py check`."""
+"""System checks for the settings."""
 
 from collections.abc import Iterator
 from typing import Any
@@ -11,7 +11,7 @@ from .conf import CHOICES, DEFAULTS, SETTING, given
 
 @register
 def check_order(app_configs: Any = None, **kwargs: Any) -> list[CheckMessage]:
-    """Django takes a template from the first app that has it."""
+    """The theme stands before `rest_framework`."""
     names = [config.name for config in apps.get_app_configs()]
     if "rest_framework" in names and names.index("rest_framework") < names.index("drf_basecoat"):
         return [

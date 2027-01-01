@@ -61,7 +61,7 @@ def unreleased(lines: list[str], version: str) -> tuple[int, int]:
 
 
 def unwrap(lines: list[str]) -> str:
-    """One line for each paragraph and list item, because GitHub shows the line breaks of release notes."""
+    """One line for each paragraph and list item."""
     begins = re.compile(r"\s*([-*+] |\d+[.)] |#+ |[>|<]|$)")
     result: list[str] = []
     is_open = False
