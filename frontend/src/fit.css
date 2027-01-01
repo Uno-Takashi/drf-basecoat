@@ -1,4 +1,4 @@
-/* Sizes and distances that have to hold against the rules of Basecoat, whose components stand in other places. */
+/* Sizes and distances on the pages of REST framework */
 .breadcrumb {
     margin: 1.25rem 0 0.75rem;
     padding: 0;
@@ -47,7 +47,6 @@ form.form label {
     display: block;
     padding: 1.5rem;
 }
-/* The date fields of Safari have the focus inside, without `:focus-visible`. */
 .-input:focus:not(:focus-visible) {
     outline: 2px solid var(--dr-accent);
     outline-offset: 1px;

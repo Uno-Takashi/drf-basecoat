@@ -14,9 +14,11 @@ def test_a_fixed_scheme_wins_over_the_system(name, system, show, new_page):
         with override_settings(DRF_BASECOAT={"COLOR_SCHEME": scheme}):
             show(page, name)
         button = page.locator(".btn").first.evaluate("element => getComputedStyle(element).backgroundColor")
-        colours[scheme] = [page.evaluate(BACKGROUND), button]
+        used = page.evaluate("getComputedStyle(document.documentElement).colorScheme")
+        colours[scheme] = [page.evaluate(BACKGROUND), button, used]
     assert colours["auto"] == colours[system]
     assert colours["light"][0] != colours["dark"][0]
+    assert [colours["light"][2], colours["dark"][2]] == ["light", "dark"]
 
 
 @pytest.mark.parametrize("name", ["list", "login", "admin-list"])
@@ -34,11 +36,14 @@ def test_the_focus_can_be_seen(name, show, new_page):
         stop = stops.nth(index)
         page.evaluate("document.activeElement.blur()")
         before = stop.evaluate(look)
-        # By keyboard, so that `:focus-visible` counts
         page.keyboard.press("Shift")
         stop.focus()
-        page.wait_for_timeout(20)
-        assert stop.evaluate(look) != before, stop.evaluate("element => element.outerHTML")
+        for _ in range(50):
+            page.wait_for_timeout(20)
+            if stop.evaluate(look) != before:
+                break
+        else:
+            pytest.fail(stop.evaluate("element => element.outerHTML"))
 
 
 def test_a_stylesheet_of_the_project_wins(show, new_page):
@@ -46,7 +51,6 @@ def test_a_stylesheet_of_the_project_wins(show, new_page):
     show(page, "list")
     page.add_style_tag(content="a, .btn, table, input { color: rgb(1, 2, 3) }")
     for selector in (".btn-primary", ".breadcrumb a", "input[name=title]"):
-        # It waits for the end of transitions.
         expect(page.locator(selector).first).to_have_css("color", "rgb(1, 2, 3)")
 
 
