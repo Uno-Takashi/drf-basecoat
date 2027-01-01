@@ -7,11 +7,10 @@ import pytest
 from django.conf import settings
 from django.contrib.staticfiles import finders
 from django.test import Client
-from playwright.sync_api import BrowserContext, Page, expect, sync_playwright
+from playwright.sync_api import BrowserContext, Locator, Page, expect, sync_playwright
 from states import STATES
 
 BROWSER = os.environ.get("E2E_BROWSER", "chromium")
-# Milliseconds. Several browsers at once can be slow.
 PATIENCE = 15_000
 expect.set_options(timeout=PATIENCE)
 
@@ -24,7 +23,6 @@ def pytest_collection_modifyitems(items):
 
 @pytest.fixture(scope="session")
 def browser():
-    # Playwright keeps an event loop in the thread of the tests, which Django takes for asynchronous code.
     os.environ["DJANGO_ALLOW_ASYNC_UNSAFE"] = "true"
     with sync_playwright() as playwright:
         browser = getattr(playwright, BROWSER).launch()
@@ -71,10 +69,37 @@ def show(content) -> Callable[[Page, str], None]:
 
         page.route("**/*", answer)
         page.goto(f"http://example.test{state.url}")
-        # The script of REST framework opens a tab when it is ready.
         if page.locator(".form-switcher").count():
             page.locator(".tab-pane.active").wait_for()
         if state.click:
             page.click(state.click)
 
     return show
+
+
+@pytest.fixture
+def faint_under_the_mouse() -> Callable[[Page], list[str]]:
+    """Finds links and buttons whose text has too little contrast while the mouse is on them, one of each kind."""
+    axe = pytest.importorskip("axe_playwright_python.sync_playwright").Axe()
+    kind = """element => element.parentElement.className + " " + element.cloneNode().outerHTML
+        .replace(/ (href|id|title|name|value|aria-label|data-target|data-original-title)="[^"]*"/g, "")"""
+
+    def look(page: Page) -> list[str]:
+        page.add_style_tag(content="*, ::before, ::after { transition: none !important }")
+        kinds: dict[str, Locator] = {}
+        for stop in page.locator("a[href]:visible, button:visible").all():
+            kinds.setdefault(stop.evaluate(kind), stop)
+        faint = []
+        for name, stop in kinds.items():
+            stop.hover(force=True)
+            stop.evaluate("element => element.dataset.stop = ''")
+            results = axe.run(page, context="[data-stop]", options={"runOnly": ["color-contrast"]})
+            stop.evaluate("element => delete element.dataset.stop")
+            faint += [
+                f"{name}: {node['any'][0]['message']}"
+                for rule in results.response["violations"]
+                for node in rule["nodes"]
+            ]
+        return faint
+
+    return look

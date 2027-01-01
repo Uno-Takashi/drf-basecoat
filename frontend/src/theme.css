@@ -17,3 +17,6 @@
     --dr-font: var(--font-sans, system-ui, sans-serif);
     --dr-mono: var(--font-mono, ui-monospace, monospace);
 }
+.btn-danger:hover {
+    color: color-mix(in oklab, var(--destructive) 80%, var(--foreground));
+}
