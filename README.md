@@ -1,7 +1,7 @@
 # drf-basecoat
 
 [![CI](https://github.com/Uno-Takashi/drf-basecoat/actions/workflows/ci.yml/badge.svg)](https://github.com/Uno-Takashi/drf-basecoat/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Funo-takashi.github.io%2Fdrf-basecoat%2Fcoverage%2Fbadge.json)](https://uno-takashi.github.io/drf-basecoat/coverage/)
+[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fdrf-basecoat.u-not.app%2Fcoverage%2Fbadge.json)](https://drf-basecoat.u-not.app/coverage/)
 [![PyPI](https://img.shields.io/pypi/v/drf-basecoat)](https://pypi.org/project/drf-basecoat/)
 
 The [browsable API](https://www.django-rest-framework.org/topics/browsable-api/) of Django REST framework in the design
@@ -16,7 +16,7 @@ of [Basecoat](https://basecoatui.com): lists, details, forms, filters, pages, th
 - **Tested** in Chromium, Firefox and WebKit: the contrast on all pages, the menus, tabs and boxes, and the look of the
   parts against Basecoat itself.
 
-[Look at all pages in the preview](https://uno-takashi.github.io/drf-basecoat/).
+[Look at all pages in the preview](https://drf-basecoat.u-not.app/).
 
 ## Installation
 
