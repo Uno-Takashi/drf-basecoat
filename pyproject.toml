@@ -38,7 +38,7 @@ classifiers = [
 
 [project.urls]
 Documentation = "https://github.com/Uno-Takashi/drf-basecoat/tree/main/docs"
-Preview = "https://uno-takashi.github.io/drf-basecoat/"
+Preview = "https://drf-basecoat.u-not.app/"
 Changelog = "https://github.com/Uno-Takashi/drf-basecoat/blob/main/CHANGELOG.md"
 Source = "https://github.com/Uno-Takashi/drf-basecoat"
 Issues = "https://github.com/Uno-Takashi/drf-basecoat/issues"
